@@ -2,6 +2,8 @@
 
 用 CPUI（cpui 0.4.3 + cpui-desktop）写的 Windows 网卡优先级调整小工具，单 exe，无运行时依赖。
 
+![网卡优先级界面](screenshot.png)
+
 ## 用法
 
 1. 双击 `NetOrder.exe`（清单已声明 requireAdministrator，会弹出 UAC，点「是」）。

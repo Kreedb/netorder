@@ -44,6 +44,7 @@ enum Action {
 
 struct State {
     instance: Option<SingleInstance>,
+    seen_window: bool,
     nics: Vec<Nic>,
     elevated: bool,
     started: bool,
@@ -408,6 +409,12 @@ impl App for State {
     }
 
     fn update(&mut self, app: &mut AppControl<'_>) {
+        if !app.windows().is_empty() {
+            self.seen_window = true;
+        } else if self.seen_window {
+            app.quit();
+            return;
+        }
         self.waker = Some(app.waker());
         if let Some(instance) = &self.instance {
             instance.wake_with(app.waker());
@@ -678,6 +685,7 @@ fn main() -> Result<(), cpui::Error> {
     let (tx, rx) = mpsc::channel();
     let state = State {
         instance,
+        seen_window: false,
         nics: Vec::new(),
         elevated: false,
         started: false,
